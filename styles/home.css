@@ -1,0 +1,150 @@
+.container-one {  
+  position: relative; /* Ensures overlay stays inside this section */
+  width: 100%;
+}
+
+.movie-wrapper {
+  position: relative;
+  width: 100vw;  /* Full width of the page */
+  height: 600px; /* Change this to your desired height */
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 2; /* Ensure it stays above images */
+  pointer-events: none;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures images cover the entire container */
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out; /* Fade effect */
+}
+
+.fade {
+  animation: fadeEffect 4s infinite;
+}
+
+@keyframes fadeEffect {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.container-two {
+  font-family: "Armata", sans-serif;
+  font-weight: 500;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white; /* Change to stand out against images */
+  z-index: 2; /* Ensure it's above the slides */
+  width: 100%;
+  pointer-events: none;
+}
+
+.container-two h2{
+  font-size: 30px;
+}
+
+.container-two p {
+  font-size: 25px;
+}
+
+.container-two h2, .container-two p {
+  text-shadow: 2px 2px 10px rgb(0, 0, 0); /* Soft glow effect */
+}
+
+.container-three {
+  display: block;
+  width: 1000px;
+  margin: 50px auto;
+  padding: 30px;
+  justify-content: center;
+  color: white;
+  background-color: var(--secondary-color);
+  border-radius: 50px;
+}
+
+.about {
+  font-family: var(--font-text);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 20px;
+}
+
+.eye-logo-about {
+  width: 400px;
+}
+
+.about-one {
+  width: 500px;
+  font-size: 25px;
+  text-align: start;
+}
+
+.container-four {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  padding: 20px;
+  background-color: var(--secondary-color);
+}
+
+.movies-list {
+  display: flex;
+  gap: 20px;
+  overflow: hidden; /* Hide the scrollbar */
+  white-space: nowrap; /* Prevents items from breaking into multiple lines */
+  width: 100%;
+}
+
+/* Stop scrolling when hovering */
+.container-four:hover .movies-list {
+  animation-play-state: paused;
+}
+
+.movie-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 150px; /* Ensures items don't shrink */
+}
+
+.movie-item img {
+  display: block; /* Prevents extra spacing issues */
+  width: 150px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.movie-item button {
+  margin-top: 10px; /* Ensures spacing below image */
+  padding: 8px 15px;
+  font-size: 14px;
+  border: none;
+  background-color: var(--primary-color);
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: 0.3s;
+  position: relative; /* Ensures it's not inside the image */
+}
+
+.movie-item button:hover {
+  background-color: rgb(250, 120, 180);
+}

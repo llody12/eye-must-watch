@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../styles/general.css" rel="stylesheet">
+  <link href="../styles/homeHeader.css" rel="stylesheet">
+  <link href="../styles/modalLogin.css" rel="stylesheet">
+  <link href="../styles/homeFooter.css" rel="stylesheet">
+  <link href="../styles/myList.css" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <title>Sua Lista</title>
+</head>
+<body>
+  
+  <header class="header">
+    <a href="../html/home.html" class="header-left"><img class="eye-logo" src="../imgs/logo/Eye-Tentacle.svg" /><h2>EYE MUST WATCH</h2></a>
+    <div class="header-mid"></div>
+    <div class="header-right">
+    <span><a href="../html/home.html">Home</a></span>
+    <span><a href="#socials">Info</a></span>
+    <span><a href="../html/myList.html">Sua Lista</a></span>
+    <button id="openModalBtn" class="btn-login">Entrar</button>
+  </div>
+  </header>
+
+  <main>
+
+    <section class="container-list-wrapper">
+      <section class="container-list">
+        <div class="my-list">
+          <div class="list-item hidden">
+            <button class="open-popup"><ion-icon class="add-circle" name="add-circle-outline"></ion-icon></button>
+          </div>
+          <div class="list-item hidden">
+            <button class="open-popup" id="open-popup"><ion-icon class="add-circle" name="add-circle-outline"></ion-icon></button>
+          </div>
+          <div class="list-item hidden">
+            <button class="open-popup" id="open-popup"><ion-icon class="add-circle" name="add-circle-outline"></ion-icon></button>
+          </div>
+          <div class="list-item hidden">
+            <button class="open-popup" id="open-popup"><ion-icon class="add-circle" name="add-circle-outline"></ion-icon></button>
+          </div>
+          <div class="list-item hidden">
+            <button class="open-popup" id="open-popup"><ion-icon class="add-circle" name="add-circle-outline"></ion-icon></button>
+          </div>
+          <div class="list-item hidden">
+            <button class="open-popup" id="open-popup"><ion-icon class="add-circle" name="add-circle-outline"></ion-icon></button>
+          </div>
+          <div class="list-item hidden">
+            <button class="open-popup" id="open-popup"><ion-icon class="add-circle" name="add-circle-outline"></ion-icon></button>
+          </div>
+          <div class="list-item hidden">
+            <button class="open-popup" id="open-popup"><ion-icon class="add-circle" name="add-circle-outline"></ion-icon></button>
+          </div>
+          <div class="list-item hidden">
+            <button class="open-popup" id="open-popup"><ion-icon class="add-circle" name="add-circle-outline"></ion-icon></button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <div class="popup-modal" id="popupModal">
+      <div class="popup-content">
+        <span class="close-popup" id="closePopup">&times;</span>
+        <h2>Adicionar à Lista</h2>
+        <form id="popupForm">
+
+          <label for="movieTitle">Título:</label>
+          <div class="search-row">
+            <input type="text" id="movieTitle" required placeholder="Ex: Interstellar">
+            <button type="button" id="searchPoster">Buscar Poster</button>
+          </div>
+
+          <label for="moviePoster">Poster URL:</label>
+          <input type="url" id="moviePoster" placeholder="Cole o link ou use 'Buscar Poster'">
+          <img id="posterPreview" style="width: 100%; margin-top: 10px; display: none; border-radius: 6px;" />
+
+          <label for="movieStatus">Status:</label>
+          <select id="movieStatus">
+            <option value="Quero Assistir">Quero Assistir</option>
+            <option value="Assistindo">Assistindo</option>
+            <option value="Já Assisti">Já Assisti</option>
+          </select>
+    
+          <button type="submit">Salvar</button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <section id="socials" class="socials">
+      <img src="../imgs/logo/Eye-Tentacle.svg">
+      <span>EYE MUST WATCH</span>
+      <div>
+        <a><ion-icon class="footer-logo" name="logo-facebook"></ion-icon></a>
+        <a><ion-icon class="footer-logo" name="logo-instagram"></ion-icon></a>
+        <a><ion-icon class="footer-logo" name="logo-youtube"></ion-icon></a>
+      </div>          
+    </section>
+    <section class="footer-container-wrapper">
+      <div class="footer-container">
+        <div class="container-homepage">
+          <h3>HomePage</h3>
+          <div class="container-menu">
+            <span>Home</span>
+            <span>Info</span>
+            <span class="footer-login">Entrar</span>
+          </div>
+        </div>
+        <div class="container-homepage">
+          <h3>HomePage</h3>
+          <div class="container-menu">
+            <span>Home</span>
+            <span>Info</span>
+            <span>Entrar</span>
+          </div>
+        </div>
+        <div class="container-homepage">
+          <h3>HomePage</h3>
+          <div class="container-menu">
+            <span>Home</span>
+            <span>Info</span>
+            <span>Entrar</span>
+          </div>
+        </div>
+        <div class="container-homepage">
+          <h3>Support</h3>
+          <div class="container-menu">
+            <span>FAQ</span>
+            <span>Help Center</span>
+            <p>Contact:</p>
+            <span><ion-icon class="whatsapp" name="logo-whatsapp"></ion-icon>(00) 555-1234</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+  <script src="../scripts/odmApi.js"></script>
+  <script src="../scripts/modal.js"></script>
+  <script src="../scripts/myList.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<style>
+  #openPopup{
+      display: flex;
+  }
+  
+  .popup {
+    display: none;
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 20px;
+    border: 2px solid black;
+    z-index: 1000;
+  }
+  
+  #watchlist {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    row-gap: 50px;
+  }
+  
+  </style>
+  
+  <button id="openPopup">+</button>
+  
+  <div id="popup" class="popup">
+    <h2>Add a Movie or Show</h2>
+    <input type="text" id="title" placeholder="Title" />
+    <input type="text" id="imageUrl" placeholder="Image URL" />
+    <select id="status">
+      <option value="Not Watched">Not Watched</option>
+      <option value="Watched">Watched</option>
+    </select>
+    <button id="saveBtn">Save</button>
+  <button id="removeBtn">Remove</button>
+  <button id="closePopup">Cancel</button>
+  </div>
+  
+  <div id="watchlist"></div>
+  
+  <script>
+    document.getElementById("openPopup").onclick = () => {
+    document.getElementById("popup").style.display = "block";
+  };
+  
+  document.getElementById("closePopup").onclick = () => {
+    document.getElementById("popup").style.display = "none";
+  };
+  
+  document.getElementById("saveBtn").onclick = () => {
+    const title = document.getElementById("title").value;
+    const imageUrl = document.getElementById("imageUrl").value;
+    const status = document.getElementById("status").value;
+  
+    const item = { title, imageUrl, status };
+    let items = JSON.parse(localStorage.getItem("watchlist")) || [];
+    items.push(item);
+    localStorage.setItem("watchlist", JSON.stringify(items));
+    document.getElementById("popup").style.display = "none";
+    displayList();
+  };
+  
+  function displayList() {
+    const container = document.getElementById("watchlist");
+    container.innerHTML = "";
+    const items = JSON.parse(localStorage.getItem("watchlist")) || [];
+    items.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.innerHTML = `
+        <img src="${item.imageUrl}" width="100" />
+        <h3>${item.title}</h3>
+        <p>Status: ${item.status}</p>
+        <button onclick="editItem(${index})">Edit</button>
+      `;
+      container.appendChild(card);
+    });
+  }
+  
+  displayList();
+  
+  function editItem(index) {
+    const items = JSON.parse(localStorage.getItem("watchlist")) || [];
+    const item = items[index];
+  
+    // Pre-fill form
+    document.getElementById("title").value = item.title;
+    document.getElementById("imageUrl").value = item.imageUrl;
+    document.getElementById("status").value = item.status;
+  
+    document.getElementById("popup").style.display = "block";
+  
+    // Set Save button to update mode
+    const saveBtn = document.getElementById("saveBtn");
+    saveBtn.textContent = "Update";
+    const newSave = saveBtn.cloneNode(true);
+    saveBtn.parentNode.replaceChild(newSave, saveBtn);
+  
+    newSave.onclick = () => {
+      items[index] = {
+        title: document.getElementById("title").value,
+        imageUrl: document.getElementById("imageUrl").value,
+        status: document.getElementById("status").value,
+      };
+      localStorage.setItem("watchlist", JSON.stringify(items));
+      document.getElementById("popup").style.display = "none";
+      newSave.textContent = "Save";
+      displayList();
+    };
+  
+    // Set up Remove button
+    const removeBtn = document.getElementById("removeBtn");
+    const newRemove = removeBtn.cloneNode(true);
+    removeBtn.parentNode.replaceChild(newRemove, removeBtn);
+  
+    newRemove.onclick = () => {
+      items.splice(index, 1); // Remove this one item
+      localStorage.setItem("watchlist", JSON.stringify(items));
+      document.getElementById("popup").style.display = "none";
+      displayList();
+    };
+  }
+  
+  
+  </script>
